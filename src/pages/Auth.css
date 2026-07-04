@@ -1,0 +1,206 @@
+/* ─── Auth Pages — Sumi-e Theme ─── */
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: var(--navbar-height);
+}
+
+/* Left — Visual Side */
+.auth-visual {
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-3xl);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative background text */
+.auth-visual::before {
+  content: 'LEAF\ANCRAFT';
+  position: absolute;
+  bottom: -30px;
+  left: -10px;
+  font-family: var(--font-display);
+  font-size: 9rem;
+  color: var(--ink-black);
+  opacity: 0.04;
+  line-height: 0.9;
+  pointer-events: none;
+  white-space: pre;
+}
+
+/* Decorative red circle */
+.auth-visual::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-red);
+  opacity: 0.06;
+  top: -80px;
+  right: -80px;
+  pointer-events: none;
+}
+
+.auth-visual-content { position: relative; z-index: 1; }
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--space-2xl);
+}
+
+.auth-brand-mark {
+  width: 36px;
+  height: 36px;
+  background: var(--ink-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.auth-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-black);
+  line-height: 1;
+}
+
+.auth-brand-est {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--accent-red);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.auth-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  text-transform: uppercase;
+  color: var(--ink-black);
+  line-height: 0.95;
+  margin-bottom: var(--space-lg);
+  letter-spacing: 0.02em;
+}
+
+.auth-headline span { color: var(--accent-red); }
+
+.auth-tagline {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--space-xl);
+  max-width: 340px;
+}
+
+.auth-features { display: flex; flex-direction: column; gap: 10px; }
+
+.auth-feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.auth-feature::before {
+  content: '';
+  width: 16px;
+  height: 2px;
+  background: var(--accent-red);
+  flex-shrink: 0;
+}
+
+.auth-decorations { display: none; }
+
+/* Right — Form Side */
+.auth-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl);
+  background: var(--bg-primary);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-card-header {
+  margin-bottom: var(--space-xl);
+}
+
+.auth-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-lg);
+  transition: color var(--transition-fast);
+  text-decoration: none;
+}
+.auth-back:hover { color: var(--accent-red); }
+
+.auth-card-header h1 {
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  color: var(--ink-black);
+  margin-bottom: 6px;
+}
+
+.auth-card-header p {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+/* Accent line under title */
+.auth-card-header h1::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 3px;
+  background: var(--accent-red);
+  margin-top: 8px;
+}
+
+.auth-form { display: flex; flex-direction: column; gap: 0; }
+
+.auth-switch {
+  text-align: center;
+  margin-top: var(--space-lg);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.auth-switch a {
+  color: var(--accent-red);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-switch a:hover { text-decoration: underline; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-visual { display: none; }
+  .auth-form-side { padding: var(--space-xl) var(--space-md); }
+}

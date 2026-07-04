@@ -1,0 +1,449 @@
+/* ═══════════════════════════════════════════════
+   Payment — Sumi-e Theme
+   ═══════════════════════════════════════════════ */
+
+.payment-page {
+  padding: calc(var(--navbar-height) + 32px) 0 var(--space-3xl);
+  background: var(--bg-secondary);
+}
+
+/* ── Layout ── */
+.payment-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.payment-summary {
+  position: sticky;
+  top: calc(var(--navbar-height) + 16px);
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent-red);
+}
+
+/* ── Order Summary ── */
+.order-summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 10px 0;
+  font-size: 0.9375rem;
+}
+
+.summary-label { color: var(--text-secondary); }
+.summary-value { font-weight: 500; color: var(--text-primary); text-align: right; }
+.summary-value.mono { font-family: monospace; font-size: 0.875rem; }
+
+.summary-divider { height: 1px; background: var(--border); margin: var(--space-sm) 0; }
+
+.order-summary-item.total { padding-top: var(--space-sm); }
+.order-summary-item.total .summary-label {
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.summary-total {
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: var(--accent-red);
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+/* ── Payment Methods ── */
+.payment-methods {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.payment-method-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border: 2px solid var(--border);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  background: var(--bg-primary);
+}
+
+.payment-method-card:hover {
+  border-color: var(--accent-red);
+  background: #fff5f5;
+}
+
+.payment-method-card.selected {
+  border-color: var(--accent-red);
+  background: #fff5f5;
+  border-left: 4px solid var(--accent-red);
+}
+
+.pm-icon { font-size: 1.5rem; flex-shrink: 0; }
+.pm-info { flex: 1; }
+.pm-name { font-weight: 700; color: var(--text-primary); }
+.pm-desc { font-size: 0.8125rem; color: var(--text-secondary); }
+
+/* Custom radio (square, not circle) */
+.pm-radio {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.payment-method-card.selected .pm-radio { border-color: var(--accent-red); }
+.pm-radio-dot { width: 10px; height: 10px; background: var(--accent-red); }
+
+/* ── Bank Info ── */
+.bank-info {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-red);
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.bank-info h5 {
+  margin-bottom: var(--space-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.875rem;
+}
+
+.bank-detail {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.bank-detail:last-of-type { border-bottom: none; }
+.bank-detail span { color: var(--text-secondary); }
+.bank-amount { color: var(--accent-red); font-size: 1.0625rem; font-weight: 800; }
+.bank-note { font-size: 0.8125rem; color: #D4720A; margin-top: var(--space-sm); }
+
+.payment-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-md);
+}
+
+/* ── Success State ── */
+.payment-success {
+  text-align: center;
+  max-width: 560px;
+  margin: 60px auto;
+  padding: var(--space-3xl);
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent-red);
+}
+
+.success-animation { margin-bottom: var(--space-xl); }
+
+.success-checkmark {
+  width: 80px;
+  height: 80px;
+  background: var(--accent-red);
+  color: white;
+  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+  box-shadow: 0 8px 32px rgba(204,0,0,0.3);
+}
+
+@keyframes popIn {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.payment-success h2 {
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 1.75rem;
+}
+
+.payment-success p {
+  font-size: 1.0625rem;
+  margin-bottom: var(--space-xl);
+  color: var(--text-secondary);
+}
+
+.payment-success-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  padding: var(--space-md);
+  margin-bottom: var(--space-xl);
+  text-align: left;
+}
+
+.payment-success-meta > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9375rem;
+}
+
+.payment-success-meta span { color: var(--text-secondary); }
+.payment-success-meta strong { color: var(--text-primary); font-weight: 600; }
+
+@media (max-width: 900px) {
+  .payment-layout { grid-template-columns: 1fr; }
+  .payment-summary { position: static; }
+}
+
+/* ── Cash method card — special style ── */
+.payment-method-card.cash-method {
+  border-style: dashed;
+}
+
+.payment-method-card.cash-method.selected {
+  border-style: solid;
+  background: #fff8f0;
+  border-color: #D4720A;
+  border-left: 4px solid #D4720A;
+}
+
+.payment-method-card.cash-method.selected .pm-radio { border-color: #D4720A; }
+.payment-method-card.cash-method.selected .pm-radio-dot { background: #D4720A; }
+.payment-method-card.cash-method.selected .pm-name { color: #8B4500; font-weight: 700; }
+
+/* ── Digital payment info box ── */
+.bank-info {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-red);
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.bank-info h5 {
+  margin-bottom: var(--space-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.875rem;
+}
+
+.bank-detail {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.bank-detail:last-of-type { border-bottom: none; }
+.bank-detail span { color: var(--text-secondary); }
+.bank-amount { color: var(--accent-red); font-size: 1.0625rem; font-weight: 800; }
+.bank-note { font-size: 0.8125rem; color: #D4720A; margin-top: var(--space-sm); }
+
+/* ═══════════════════════════════════════════════
+   Payment — Fitur Tambahan (Bukti Transfer, QR, Maps)
+   ═══════════════════════════════════════════════ */
+
+/* ── SeaBank: nomor rekening + tombol salin ── */
+.account-number-row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.account-copy-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.account-number {
+  font-family: monospace;
+  font-size: 1.0625rem;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.btn-copy {
+  padding: 6px 14px;
+  background: var(--accent-red);
+  color: #fff;
+  border: none;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.btn-copy:hover { background: var(--accent-red-dim); transform: translateY(-1px); }
+.btn-copy:active { transform: translateY(0); }
+
+/* ── DANA / GoPay: QR Code preview ── */
+.qr-method-info { text-align: center; }
+.qr-method-info h5 { text-align: left; }
+
+.qr-preview-wrap {
+  display: flex;
+  justify-content: center;
+  margin: var(--space-md) 0;
+}
+
+.qr-preview-image {
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #fff;
+  border: 2px solid var(--border);
+  padding: 8px;
+}
+
+.qr-instructions {
+  text-align: left;
+  list-style: decimal;
+  padding-left: 22px;
+  margin: 0 0 var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.qr-instructions li {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* ── Upload Bukti Pembayaran ── */
+.proof-upload-section {
+  margin-bottom: var(--space-lg);
+}
+
+.proof-upload-title {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.875rem;
+  margin-bottom: var(--space-sm);
+}
+
+.proof-upload-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 2px dashed var(--border);
+  padding: var(--space-xl);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  background: var(--bg-card);
+}
+
+.proof-upload-zone:hover {
+  border-color: var(--accent-red);
+  background: #fff5f5;
+}
+
+.proof-upload-zone .upload-icon { font-size: 1.5rem; }
+.proof-upload-zone p { font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); margin: 0; }
+.proof-upload-zone .upload-hint { font-size: 0.8125rem; color: var(--text-secondary); }
+
+.proof-preview-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  border: 2px solid var(--accent-red);
+  background: #fff5f5;
+  padding: var(--space-md);
+}
+
+.proof-preview-img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.proof-file-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.proof-file-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.proof-file-size { font-size: 0.75rem; color: var(--text-secondary); }
+
+.proof-remove-btn {
+  background: none;
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.proof-remove-btn:hover {
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+}
+
+.proof-error {
+  color: var(--accent-red);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  margin-top: var(--space-sm);
+}
+
+/* ── Google Maps Embed ── */
+.maps-embed-wrap {
+  margin-top: var(--space-md);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  line-height: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .account-copy-wrap { flex-direction: column; align-items: stretch; }
+  .btn-copy { width: 100%; }
+  .qr-preview-image { max-width: 180px; }
+  .proof-preview-card { flex-direction: column; text-align: center; }
+}

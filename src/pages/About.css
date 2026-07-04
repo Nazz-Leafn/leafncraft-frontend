@@ -1,0 +1,324 @@
+/* ═══════════════════════════════════════════════
+   About — Sumi-e Theme
+   ═══════════════════════════════════════════════ */
+
+.about-page { min-height: 100vh; background: var(--bg-primary); }
+
+/* ── Hero ── */
+.about-hero {
+  position: relative;
+  padding: calc(var(--navbar-height) + 80px) 0 80px;
+  background: var(--bg-secondary);
+  overflow: hidden;
+  text-align: center;
+  border-bottom: 2px solid var(--border);
+}
+
+/* Replace green circles with ink-style decorations */
+.about-hero-decoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.about-circle {
+  position: absolute;
+  border-radius: 0;           /* Sharp, not round */
+  opacity: 0.04;
+  background: var(--ink-black);
+  transform: rotate(45deg);   /* Diamond shape for sumi-e feel */
+}
+
+.about-circle.c1 {
+  width: 500px; height: 500px;
+  top: -200px; right: -150px;
+}
+
+.about-circle.c2 {
+  width: 300px; height: 300px;
+  bottom: -150px; left: -80px;
+}
+
+/* Red ink line across the top */
+.about-hero::before {
+  content: '';
+  position: absolute;
+  top: var(--navbar-height);
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent-red);
+}
+
+.about-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.about-hero-content h1 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Red accent on first word */
+.about-hero-content h1 span { color: var(--accent-red); }
+
+.about-hero-content p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 580px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ── Section Wrapper ── */
+.section { padding: var(--space-3xl) 0; }
+.section-cream { background: var(--bg-secondary); }
+.section-white { background: var(--bg-primary); }
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--accent-red);
+  margin-bottom: var(--space-sm);
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-md);
+}
+
+/* ── Mission Grid ── */
+.mission-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+.mission-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  padding: 40px;
+  transition: all var(--transition-base);
+  position: relative;
+}
+
+.mission-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--accent-red);
+  transition: width var(--transition-base);
+}
+
+.mission-card:hover::before { width: 100%; }
+
+.mission-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.mission-card.accent {
+  background: var(--bg-secondary);
+  border-color: var(--border);
+}
+
+.mission-icon { font-size: 2.5rem; margin-bottom: 20px; }
+
+.mission-card h3 {
+  font-size: 1.25rem;
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mission-card p { color: var(--text-secondary); line-height: 1.7; }
+
+/* ── Values ── */
+.values-section { background: var(--bg-secondary); }
+
+/* ── Timeline ── */
+.timeline-section { overflow: hidden; background: var(--bg-primary); }
+
+.timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 48px;
+  gap: 32px;
+}
+
+.timeline-item.left  { flex-direction: row; text-align: right; }
+.timeline-item.right { flex-direction: row-reverse; text-align: left; }
+
+.timeline-item.left .timeline-year { order: 1; }
+.timeline-item.left .timeline-dot  { order: 2; }
+.timeline-item.left .timeline-content { order: 3; }
+
+.timeline-year {
+  flex: 1;
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-family: var(--font-display);
+  color: var(--accent-red);
+  letter-spacing: 0.04em;
+}
+
+.timeline-dot {
+  width: 18px;
+  height: 18px;
+  background: var(--accent-red);
+  border-radius: 0;              /* Square dot for sumi-e */
+  border: 3px solid var(--bg-primary);
+  box-shadow: 0 0 0 3px var(--accent-red);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  transform: rotate(45deg);      /* Diamond */
+}
+
+.timeline-content h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-family: var(--font-display);
+}
+
+.timeline-content p { font-size: 0.875rem; color: var(--text-secondary); }
+
+/* ── Team ── */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+}
+
+.team-card {
+  text-align: center;
+  transition: all var(--transition-base);
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+}
+
+.team-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-top: 3px solid var(--accent-red);
+}
+
+.team-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 20px;
+}
+
+.team-avatar {
+  width: 80px;
+  height: 80px;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin-bottom: 16px;
+}
+
+.team-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.team-role {
+  font-size: 0.875rem;
+  color: var(--accent-red);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.team-years { font-size: 0.8rem; color: var(--text-secondary); }
+
+/* ── CTA Banner ── */
+.about-cta {
+  background: var(--ink-black);
+  padding: var(--space-3xl) 0;
+  text-align: center;
+}
+
+.about-cta h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-md);
+}
+
+.about-cta p {
+  color: rgba(255,255,255,0.65);
+  font-size: 1.0625rem;
+  margin-bottom: var(--space-xl);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .mission-grid { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr 1fr; }
+
+  .timeline-line { left: 20px; }
+
+  .timeline-item,
+  .timeline-item.left,
+  .timeline-item.right { flex-direction: row; text-align: left; }
+
+  .timeline-year { font-size: 1.1rem; min-width: 50px; flex: none; }
+  .timeline-item.left .timeline-year,
+  .timeline-item.left .timeline-dot,
+  .timeline-item.left .timeline-content { order: unset; }
+}
+
+@media (max-width: 480px) { .team-grid { grid-template-columns: 1fr; } }

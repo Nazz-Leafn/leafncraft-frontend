@@ -138,7 +138,7 @@ export default function ServiceDetail() {
                   <div className="service-detail-image" style={{background: isCustom ? '#e8f5e9' : service.category === 'Alterations' ? '#e3f2fd' : '#f3e5f5', overflow: 'hidden', position: 'relative'}}>
                     {service.image_url ? (
                       <img
-                        src={`http://localhost:5000${service.image_url}`}
+                        src={`${import.meta.env.VITE_API_URL.replace('/api', '')}${service.image_url}`}
                         alt={service.name}
                         style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', top: 0, left: 0 }}
                       />

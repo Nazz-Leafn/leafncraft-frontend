@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-// Saat development: baseURL = http://localhost:5000/api (dari .env.local atau default)
+// Saat development: baseURL = ${import.meta.env.VITE_API_URL.replace('/api', '')}/api (dari .env.local atau default)
 // Saat production (Railway/Vercel): baseURL = URL backend Railway dari .env.production
 // Cara set: buat file .env.local (dev) atau .env.production (build) dengan isi:
 //   VITE_API_URL=https://nama-backend-kamu.up.railway.app/api

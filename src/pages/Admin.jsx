@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { formatPrice } from '../components/ServiceCard';
 import './Admin.css';
 
-const BACKEND_URL = 'http://localhost:5000';
+const BACKEND_URL = import.meta.env.VITE_API_URL.replace('/api', '')
 
 // ─── Overview ───────────────────────────────────────────────────────────────
 function AdminOverview() {
@@ -486,7 +486,7 @@ function AdminServices() {
     setEditId(s.id);
     setForm({ name: s.name, category: s.category, description: s.description, price: s.price, duration: s.duration, image_url: s.image_url || '' });
     setImageFile(null);
-    setImagePreview(s.image_url ? `http://localhost:5000${s.image_url}` : '');
+    setImagePreview(s.image_url ? `${import.meta.env.VITE_API_URL.replace('/api', '')}${s.image_url}` : '');
     setShowForm(true);
   };
 
@@ -592,7 +592,7 @@ function AdminServices() {
               )}
               {!imagePreview && form.image_url && (
                 <div style={{ marginTop: 6, fontSize: 12, color: 'var(--text-muted)' }}>
-                  Gambar saat ini: <a href={`http://localhost:5000${form.image_url}`} target="_blank" rel="noreferrer">lihat gambar</a>
+                  Gambar saat ini: <a href={`${import.meta.env.VITE_API_URL.replace('/api', '')}${form.image_url}`} target="_blank" rel="noreferrer">lihat gambar</a>
                 </div>
               )}
             </div>
@@ -615,7 +615,7 @@ function AdminServices() {
                   <td>
                     {s.image_url ? (
                       <img
-                        src={`http://localhost:5000${s.image_url}`}
+                        src={`${import.meta.env.VITE_API_URL.replace('/api', '')}${s.image_url}`}
                         alt={s.name}
                         style={{ width: 50, height: 50, objectFit: 'cover', borderRadius: 6, border: '2px solid var(--border)' }}
                       />
